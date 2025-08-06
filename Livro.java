@@ -1,58 +1,63 @@
 public class Livro {
     private String titulo;
     private String autor;
-    private int anoPublicacao;
+    private int ano;
     private double preco;
-    private boolean disponivel;
+    private boolean emprestado;
 
-    public Livro(String titulo, String autor, int anoPublicacao, double preco) {
+    public Livro(String titulo, String autor, int ano, double preco) {
         this.titulo = titulo;
         this.autor = autor;
-        this.anoPublicacao = anoPublicacao;
+        this.ano = ano;
         this.preco = preco;
-        this.disponivel = true;
-    }
-
-    public String getTitulo() { return titulo; }
-    public String getAutor() { return autor; }
-    public int getAnoPublicacao() { return anoPublicacao; }
-    public double getPreco() { return preco; }
-    public boolean isDisponivel() { return disponivel; }
-
-    public void setTitulo(String titulo) {
-        if (titulo != null && !titulo.trim().isEmpty()) {
-            this.titulo = titulo;
-        }
-    }
-
-    public void setPreco(double preco) {
-        if (preco >= 0) {
-            this.preco = preco;
-        }
+        this.emprestado = false;
     }
 
     public void emprestar() {
-        if (disponivel) {
-            disponivel = false;
-            System.out.println("Livro '" + titulo + "' emprestado com sucesso!");
+        if (!emprestado) {
+            emprestado = true;
+            System.out.println(titulo + " foi emprestado.");
         } else {
-            System.out.println("Livro '" + titulo + "' não está disponível.");
+            System.out.println(titulo + " já está emprestado.");
         }
     }
 
     public void devolver() {
-        disponivel = true;
-        System.out.println("Livro '" + titulo + "' devolvido com sucesso!");
-    }
-
-    public int obterIdade(int anoAtual) {
-        return anoAtual - anoPublicacao;
+        if (emprestado) {
+            emprestado = false;
+            System.out.println(titulo + " foi devolvido.");
+        } else {
+            System.out.println(titulo + " não estava emprestado.");
+        }
     }
 
     public void aplicarDesconto(double percentual) {
         if (percentual > 0 && percentual <= 100) {
-            preco = preco * (1 - percentual / 100);
-            System.out.println("Desconto aplicado! Novo preço: R$ " + preco);
+            preco -= preco * (percentual / 100);
+            System.out.println("Novo preço de " + titulo + ": R$" + String.format("%.2f", preco));
+        } else {
+            System.out.println("Desconto inválido para " + titulo);
         }
+    }
+
+    // --- GETTERS que estavam faltando ---
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public String getAutor() {
+        return autor;
+    }
+
+    public int getAno() {
+        return ano;
+    }
+
+    public double getPreco() {
+        return preco;
+    }
+
+    public boolean isDisponivel() {
+        return !emprestado;
     }
 }
